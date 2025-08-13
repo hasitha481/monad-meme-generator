@@ -34,3 +34,32 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+# 🚀 Monad Collaborative Meme Generator
+
+A real-time collaborative meme generator built on Monad Testnet featuring:
+
+- **Real-time Collaboration**: Multiple users can edit memes simultaneously using Multisynq
+- **AI-Powered Suggestions**: Get caption suggestions from FREE APIs (Hugging Face, Groq, Gemini)
+- **On-chain Voting**: Vote for the best memes and earn MON token rewards
+- **Canvas-based Editing**: Full-featured meme creation tools
+
+## Quick Start
+
+1. Clone the repository
+2. Install dependencies: `npm install`
+3. Set up environment variables
+4. Deploy smart contract to Monad Testnet
+5. Start the development server: `npm run dev`
+
+## Live Demo
+
+[https://monad-meme-generator.vercel.app](your-deployed-url)
+
+## Contributing
+
+We welcome contributions! Please see our contributing guidelines.
+
+## License
+
+MIT License
