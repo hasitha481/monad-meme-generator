@@ -10,15 +10,22 @@
   },
   "dependencies": {
     "@headlessui/react": "^2.2.7",
+    "@rainbow-me/rainbowkit": "^2.2.8",
     "axios": "^1.11.0",
+    "ethers": "^6.15.0",
     "fabric": "^6.7.1",
     "lucide-react": "^0.539.0",
     "next": "15.4.6",
     "react": "19.1.0",
-    "react-dom": "19.1.0"
+    "react-dom": "19.1.0",
+    "socket.io": "^4.8.1",
+    "socket.io-client": "^4.8.1",
+    "viem": "^2.33.3",
+    "wagmi": "^2.16.3"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
+    "@nomicfoundation/hardhat-toolbox": "^6.1.0",
     "@tailwindcss/postcss": "^4",
     "@types/fabric": "^5.3.10",
     "@types/node": "^20",
@@ -26,6 +33,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "15.4.6",
+    "hardhat": "^2.26.3",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

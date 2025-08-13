@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { fabric } from 'fabric';
-import { useMultisynq } from '@multisynq/react';
-import { MemeState, initialMemeState } from '@/lib/multisynq';
+import { useRealtimeSync } from '@/lib/socket-sync';
 
 interface MemeCanvasProps {
   roomId: string;
@@ -15,10 +14,7 @@ export default function MemeCanvas({ roomId, onCanvasReady }: MemeCanvasProps) {
   const fabricCanvasRef = useRef<fabric.Canvas | null>(null);
   const [isCanvasReady, setIsCanvasReady] = useState(false);
 
-  const { state, updateState, isConnected } = useMultisynq<MemeState>({
-    roomId,
-    initialState: initialMemeState,
-  });
+  const { state, updateState, isConnected } = useRealtimeSync(roomId);
 
   useEffect(() => {
     if (!canvasRef.current) return;
@@ -73,7 +69,7 @@ export default function MemeCanvas({ roomId, onCanvasReady }: MemeCanvasProps) {
     };
   }, []);
 
-  // Sync canvas state to Multisynq
+  // Sync canvas state
   const syncCanvasState = (canvas: fabric.Canvas) => {
     const canvasData = canvas.toJSON(['id', 'selectable']);
     updateState({
@@ -100,8 +96,13 @@ export default function MemeCanvas({ roomId, onCanvasReady }: MemeCanvasProps) {
   }, [state.canvas, isCanvasReady]);
 
   const getUserId = () => {
-    // Generate or retrieve user ID
-    return `user-${Math.random().toString(36).substr(2, 9)}`;
+    if (!window.localStorage) return 'anonymous';
+    let userId = localStorage.getItem('userId');
+    if (!userId) {
+      userId = `user-${Math.random().toString(36).substr(2, 9)}`;
+      localStorage.setItem('userId', userId);
+    }
+    return userId;
   };
 
   return (
@@ -135,6 +136,7 @@ export default function MemeCanvas({ roomId, onCanvasReady }: MemeCanvasProps) {
           className={`w-3 h-3 rounded-full ${
             isConnected ? 'bg-green-500' : 'bg-red-500'
           }`}
+          title={isConnected ? 'Connected' : 'Disconnected'}
         />
       </div>
     </div>
